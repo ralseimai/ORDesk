@@ -1,0 +1,10 @@
+{
+  "name": "ordesk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A small desktop window for OpenRouter, with the API key stored on this computer only.",
+  "scripts": {
+    "start": "bun run src/main.ts"
+  }
+}

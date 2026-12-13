@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Welcome to ORDesk</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="welcome">
+    <div class="titlebar">
+      <span class="brand">ORDesk</span>
+      <div class="winbtns">
+        <button class="winbtn" data-win="minimize" aria-label="Minimize">&#8211;</button>
+        <button class="winbtn close" data-win="close" aria-label="Close">&#10005;</button>
+      </div>
+    </div>
+
+    <div class="wbody">
+      <div class="wcard">
+        <div class="dots" aria-hidden="true">
+          <span class="dot on"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+
+        <section class="step" data-step="0">
+          <p class="kicker">Step 1 of 3</p>
+          <h1>What should I call you?</h1>
+          <p class="hint">ORDesk uses your name to greet you. It stays on this computer.</p>
+          <input id="nameInput" maxlength="40" placeholder="Your name" spellcheck="false" autocomplete="off" />
+          <button id="nameNext" class="primary wide">Continue</button>
+          <p id="nameError" class="status"></p>
+        </section>
+
+        <section class="step hidden" data-step="1">
+          <p class="kicker">Step 2 of 3</p>
+          <h1>Add your OpenRouter key</h1>
+          <p class="hint">ORDesk needs this key to reach the models. You can make one at openrouter.ai/keys.</p>
+          <input id="keyInput" type="password" placeholder="sk-or-v1-..." spellcheck="false" autocomplete="off" />
+          <p id="keySaved" class="hint hidden"></p>
+          <button id="keyNext" class="primary wide">Save and continue</button>
+          <button id="backToName" class="ghost wide">Back</button>
+          <p id="keyError" class="status"></p>
+        </section>
+
+        <section class="step hidden" data-step="2">
+          <p class="kicker">Step 3 of 3</p>
+          <h1 id="doneTitle">All set.</h1>
+          <p id="doneText" class="hint">The key is stored on this computer only. ORDesk sends it to openrouter.ai and nowhere else.</p>
+          <button id="openApp" class="primary wide">Open ORDesk</button>
+          <p id="doneStatus" class="status"></p>
+        </section>
+      </div>
+    </div>
+
+    <script src="/window-controls.js"></script>
+    <script src="/welcome.js"></script>
+  </body>
+</html>

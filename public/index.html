@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ORDesk</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="titlebar">
+      <span class="brand">ORDesk</span>
+      <div class="winbtns">
+        <button class="winbtn" data-win="minimize" aria-label="Minimize">&#8211;</button>
+        <button class="winbtn close" data-win="close" aria-label="Close">&#10005;</button>
+      </div>
+    </div>
+
+    <header>
+      <button id="modelBtn" class="model" title="Change model">Choose model</button>
+      <div class="right">
+        <span id="credits" class="credits"></span>
+        <button id="newChatBtn" class="icon" title="New chat (clears this one)" aria-label="New chat">&#43;</button>
+        <button id="settingsBtn" class="icon" title="Settings" aria-label="Settings">&#9881;</button>
+      </div>
+    </header>
+
+    <main id="chat" class="chat">
+      <p id="empty" class="empty">Ask OpenRouter anything.</p>
+      <div id="messages" class="messages"></div>
+    </main>
+
+    <form id="composer" class="composer">
+      <textarea id="input" rows="1" placeholder="Message  (Enter to send, Shift+Enter for a new line)" autofocus></textarea>
+      <button id="send" class="send" type="submit">Send</button>
+    </form>
+
+    <section id="settings" class="sheet hidden" aria-label="Settings">
+      <div class="sheet-head">
+        <h2>Settings</h2>
+        <button id="closeSettings" class="icon" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="sheet-body">
+        <label for="keyInput">OpenRouter API key</label>
+        <input id="keyInput" type="password" spellcheck="false" autocomplete="off" placeholder="sk-or-v1-..." />
+        <div class="row">
+          <button id="saveKey" class="primary">Save and test</button>
+          <button id="removeKey" class="ghost">Remove key</button>
+        </div>
+        <p id="settingsStatus" class="status"></p>
+        <p id="keyHint" class="hint"></p>
+        <p id="creditsLine" class="hint"></p>
+        <label for="nameInput">Your name</label>
+        <div class="row">
+          <input id="nameInput" maxlength="40" spellcheck="false" autocomplete="off" placeholder="Your name" />
+          <button id="saveName" class="ghost">Save</button>
+        </div>
+        <p class="note">
+          The key is stored on this computer only. ORDesk sends it to
+          <span class="mono">openrouter.ai</span> and nowhere else. Get a key at
+          <span class="mono">openrouter.ai/keys</span>.
+        </p>
+      </div>
+    </section>
+
+    <section id="picker" class="sheet hidden" aria-label="Models">
+      <div class="sheet-head">
+        <h2>Models</h2>
+        <button id="closePicker" class="icon" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="sheet-body">
+        <input id="modelSearch" placeholder="Search models" spellcheck="false" autocomplete="off" />
+        <div id="modelList" class="modellist"></div>
+        <p id="modelStatus" class="status"></p>
+      </div>
+    </section>
+
+    <script src="/window-controls.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
